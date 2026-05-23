@@ -10,7 +10,7 @@ argument_specs:
       fluentbit_version:
         type: str
         required: false
-        default: "4.2.2"
+        default: "5.0.6"
         description: Fluent Bit version to install.
 
       fluentbit_service_flush:
@@ -69,11 +69,22 @@ argument_specs:
             required: false
             default: 2020
             description: Port the HTTP server listens on.
+          idle_timeout:
+            type: int
+            required: false
+            default: 60
+            description: >
+              Seconds before an idle accepted connection is closed (v5.0.6+).
+              Applies to HTTP-based inputs and exporters (Prometheus, Vivo).
+              Empty means no timeout.
 
       fluentbit_service_storage:
         type: dict
         required: false
-        description: Storage settings rendered under the service section.
+        description: >
+          Storage settings rendered under the service section.
+          Supported keys: metrics, path, sync, backlog.mem_limit, rejected.limit (v5.0.6+).
+          Empty string values are omitted from the rendered config.
 
       fluentbit_systemd_limit_no_file:
         type: str

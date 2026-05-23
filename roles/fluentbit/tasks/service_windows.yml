@@ -11,6 +11,7 @@
     name: "{{ fluentbit_service_name }}"
     display_name: "{{ fluentbit_service_display_name }}"
     description: "{{ fluentbit_service_description }}"
+    path: '"{{ fluentbit_bin_dir }}\fluent-bit.exe" -c "{{ fluentbit_config_file }}"'
     start_mode: "{{ fluentbit_service_startup_type }}"
   register: fluentbit_service_result
 

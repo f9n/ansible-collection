@@ -8,12 +8,20 @@ service:
 {% endif %}
 {% if fluentbit_service_http is defined and fluentbit_service_http is mapping and fluentbit_service_http | length > 0 %}
 {% for key, value in fluentbit_service_http.items() %}
+{% if value is not none and value != "" %}
+{% if key == 'idle_timeout' %}
+  http_server.idle_timeout: {{ value }}
+{% else %}
   http_{{ key }}: {{ value | lower if value is boolean else (value | quote if value is string else value) }}
+{% endif %}
+{% endif %}
 {% endfor %}
 {% endif %}
 {% if fluentbit_service_storage is defined and fluentbit_service_storage is mapping and fluentbit_service_storage | length > 0 %}
 {% for key, value in fluentbit_service_storage.items() %}
+{% if value is not none and value != "" %}
   storage.{{ key }}: {{ value | lower if value is boolean else (value | quote if value is string else value) }}
+{% endif %}
 {% endfor %}
 {% endif %}
 

@@ -1,5 +1,5 @@
 ---
-fluentbit_version: "5.0.2"
+fluentbit_version: "5.0.6"
 fluentbit_service_flush: 1
 fluentbit_service_daemon: false
 fluentbit_service_hot_reload: false
@@ -8,12 +8,14 @@ fluentbit_service_http:
   server: on
   listen: "0.0.0.0"
   port: 2020
+  idle_timeout: 60
 fluentbit_service_log_file: ""
 fluentbit_service_storage:
   metrics: on
   path: "{{ fluentbit_storage_directory }}"
   sync: normal
   backlog.mem_limit: 5M
+  rejected.limit: ""
 fluentbit_includes: []
 fluentbit_pipelines:
   - inputs: ""

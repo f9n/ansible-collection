@@ -8,12 +8,12 @@ Installs and configures the Fluent Bit log processor and forwarder.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `fluentbit_version` | `4.2.2` | Fluent Bit version |
+| `fluentbit_version` | `5.0.6` | Fluent Bit version |
 | `fluentbit_service_flush` | `1` | Flush interval (seconds) |
 | `fluentbit_service_daemon` | `false` | Daemon mode |
 | `fluentbit_service_loglevel` | `info` | Log level |
-| `fluentbit_service_http` | `server: on`, `listen: 0.0.0.0`, `port: 2020` | HTTP/metrics server |
-| `fluentbit_service_storage` | metrics/path/sync/backlog | Storage settings |
+| `fluentbit_service_http` | `server: on`, `listen: 0.0.0.0`, `port: 2020`, `idle_timeout: 60` | HTTP/metrics server. `idle_timeout` (v5.0.6+, seconds) closes stale connections on HTTP inputs and exporters. |
+| `fluentbit_service_storage` | metrics/path/sync/backlog/rejected.limit: "" | Storage settings. `rejected.limit` (v5.0.6+) caps dead-letter queue size. Empty string values are omitted. |
 | `fluentbit_includes` | `[]` | Additional include files |
 | `fluentbit_pipelines` | Single pipeline, stdout output | Input/Filter/Output pipeline list |
 | `fluentbit_custom_config` | `""` | Raw extra YAML config |
