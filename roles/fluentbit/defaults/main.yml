@@ -10,6 +10,7 @@ fluentbit_service_http:
   port: 2020
   idle_timeout: 60
 fluentbit_service_log_file: ""
+fluentbit_storage_directory: ""
 fluentbit_service_storage:
   metrics: on
   path: "{{ fluentbit_storage_directory }}"
