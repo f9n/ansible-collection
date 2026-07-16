@@ -8,7 +8,7 @@ license = { text = "GPL-3.0-or-later" }
 
 [dependency-groups]
 dev = [
-  "ansible-core>=2.20",
+  "ansible-core>=2.21.1rc1",
   "ansible-lint>=26.0",
   "molecule>=25.0",
   "molecule-plugins[docker]>=25.0",
